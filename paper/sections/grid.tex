@@ -1,0 +1,267 @@
+\section{Balanced quantile grids}
+\label{sec:grids}
+
+Let $M(\rho)$ be the supremum of $S_\rho$ over balanced four-cell
+partitions of $\mathbb R^3$. For $m=2^k$, $k\ge1$, let
+$q_j=\Phi^{-1}(j/m)$ for $0\le j\le m$, where $\Phi$ and $\varphi$
+denote the standard normal distribution function and density.
+The Cartesian products of the bins $(q_{j-1},q_j]$ form $N=m^3$
+Gaussian boxes $Q_u$ of mass $1/N$. Let $H_m(\rho)$ be the largest
+agreement probability obtained by assigning $N/4$ boxes to each label.
+We first specify how the finite problem approximates the measurable one.
+
+\begin{proposition}[Uniform error at fixed correlation]
+\label{prop:grid-convergence}
+Let $\sigma=\sqrt{1-\rho^2}$. With $\varphi(\pm\infty)=0$ define
+\[
+ e_m=1-m\sum_{j=1}^m[\varphi(q_{j-1})-\varphi(q_j)]^2.
+\]
+Then
+\[
+ 0\le M(\rho)-H_m(\rho)
+ \le 2\left[2\Phi\!\left(\frac{\rho\sqrt{6e_m}}{2\sigma}\right)-1\right]
+ \le \sqrt{12/\pi}\;\rho\sqrt{e_m}/\sigma .
+\]
+In particular, along the dyadic grids $H_m(\rho)\uparrow M(\rho)$.
+\end{proposition}
+\begin{proof}
+For a given partition $A$ let $p_{ui}=N\gamma_3(A_i\cap Q_u)$.
+Redraw each of $X,Y$ independently from standard Gaussian measure
+conditioned to remain in its original box. The new agreement is
+$\sum_i p_{\bullet i}^{\mathsf T} W p_{\bullet i}$, where
+$W_{uv}=\Pr(X\in Q_u,Y\in Q_v)$.
+The matrix $W$ is the Gram matrix of the functions $T_{\sqrt\rho}1_{Q_u}$,
+so this expression is convex in $p$.
+Its feasible matrices have row sums one and column sums $N/4$.
+Splitting every column into $N/4$ identical columns of sum one yields
+a doubly stochastic matrix. Decomposing it into permutation matrices
+and merging the columns shows that the redraw has agreement at most $H_m$.
+
+To bound the effect of a single redraw, let $X'$ be an independent
+conditional copy of $X$ in its box. By exchangeability, conditioning on
+$X'$ compares the transition from $X'$ with a mixture of transitions
+from $X$. The change in total variation is at most
+\[
+ \mathbb E\left[2\Phi\!\left(\frac{\rho\lVert X-X'\rVert}{2\sigma}\right)-1\right].
+\]
+Here we used the exact total variation distance between two Gaussian
+laws with the same spherical covariance, obtained by cutting at the
+perpendicular bisector of their means. A second redraw costs at most
+the same amount by symmetry and contraction of total variation.
+The displayed function of distance is increasing and concave, and
+$\mathbb E\lVert X-X'\rVert^2=6e_m$. Indeed, $e_m$ is the expected
+conditional variance of a standard normal variable given its bin,
+by integration of $x\varphi(x)$ on each bin. Jensen's inequality and
+$2\Phi(t)-1\le\sqrt{2/\pi}\,t$ prove the bounds. The dyadic conditional
+expectations converge in $L^2$ to the original coordinate, hence
+$e_m\to0$. Refinement preserves every earlier labeling.
+\end{proof}
+
+A strict counterexample in three dimensions would therefore occur on
+some finite grid. At $m=2$ each balanced labeling pairs the eight
+octants. If $p=1-\arccos(\rho)/\pi$, the conditional probability of
+staying in the starting octant is $p^3$, and that of reaching its
+partner at Hamming distance $h$ is $p^{3-h}(1-p)^h$. Pairing along
+cube edges attains the upper bound $H_2(\rho)=p^2$. The next grid
+has $64!/(16!)^4$ labeled assignments. We use one-color upper bounds
+to treat them together.
+
+\begin{theorem}[The full quartile grid; computer-assisted]
+\label{thm:grid}
+For every $0<\rho<1$, $H_4(\rho)<S_\rho(T)$. At $\rho=1/2$,
+\[
+ H_4(1/2)\le 0.451115075413575,
+ \qquad S_{1/2}(T)>0.45967546875 .
+\]
+Every choice of four disjoint 16-box cells is included.
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction to one-color shapes.}
+Number the one-dimensional bins from 0 to 3. Let $D_{ij}$ be the
+one-coordinate joint bin probabilities, so that
+$W_{uv}=\prod_{h=1}^3D_{u_hv_h}$. Every ordered $2\times2$ minor of
+$D$ is nonnegative. In fact, for $x>x'$ and $y>y'$ the ratio of the
+direct to the crossed products of the Gaussian densities is
+$\exp(\rho(x-x')(y-y')/(1-\rho^2))$. Integrating the difference of
+these products over the ordered bins proves the assertion.
+
+Consider the nine reflections $R$ in the planes $x_i=0$ and
+$x_i=\pm x_j$. Choose the preferred side of each by increasing
+$L(u)=7u_1+4u_2+u_3$. For two boxes $u,v$ on that side
+$W_{uv}\ge W_{u,Rv}$. For a coordinate transposition this is precisely
+the minor inequality, and a signed transposition is conjugate to it.
+For a single sign flip, apply the same minor inequality to indices
+$i,3-i$ and $j,3-j$ and use $D_{ij}=D_{3-i,3-j}$.
+Sort the two indicator values of one color on $\{u,Ru\}$ toward the
+preferred side. Grouping terms from two reflection pairs shows that
+this operation can only raise the self-energy of that color.
+Every effective sort increases the sum of $L$ over its boxes.
+Iteration terminates at a set closed under all moves $u\mapsto Ru$
+with $L(Ru)>L(u)$.
+
+The number of extreme coordinates of a box (indices in $\{0,3\}$)
+is unchanged by these reflections. The four layers have capacities
+$(8,24,24,8)$. Enumerating each layer in decreasing $L$, include a box
+only after all its higher reflection neighbors have been included.
+There are $10,92,82,10$ allowable subsets of size at most 16 in the
+four respective layers. Combining them yields 9,714 sets of size 16
+and 729 possible layer-count profiles. For each profile retain the
+largest one-color upper bound. Add four such bounds and maximize under
+the constraint that the four profiles sum to the capacity vector.
+This can be done by first maximizing over pairs of profiles with the
+same sum, then combining complementary sums. Each original color
+admits its own sorted representative. These four representatives may
+overlap, so the computation gives an upper bound for every original
+partition.
+
+\emph{Hermite bounds.}
+Write $S_r(A)=1/4+\sum_{k\ge1}a_k(A)r^k$.
+The coefficients are nonnegative, with sum $3/4$.
+The same reflection ordering bounds $a_1$, since its cell kernel is
+$m_u\cdot m_v$ for $m_u=\int_{Q_u}x\,d\gamma_3(x)$.
+The $m_u$ transform under the reflections as the corresponding boxes
+do, and their coordinates preserve bin order.
+
+To enclose $D$, use the probabilists' Hermite polynomials $\mathrm{He}_n$
+and $h_{jn}=\int_{I_j}\mathrm{He}_n\varphi$. For $n>0$ these moments
+are differences of $\varphi\mathrm{He}_{n-1}$ at the bin endpoints.
+Tensor the matrices with entries
+$\sum_{n=0}^{K}r^n h_{in}h_{jn}/n!$ in three coordinates.
+Omitted squared Hermite terms contribute at most $(3/4)r^{K+1}$
+to the sum of four self-energies, even after separate sorting, since
+each indicator still has variance $3/16$. The sorting inequalities
+apply to the exact kernel before this truncation.
+At $r=1/2$, $K=12$, outward rational arithmetic gives
+\[
+ U=0.451115075413575\quad\text{for }H_4(1/2),\qquad
+ B=0.339301815072\quad\text{for }\max_A a_1(A)
+\]
+as upper bounds over balanced grid partitions.
+
+For the tetrahedral lower bound, one cell is
+$C=\{x_1+x_2\ge0,\ x_1+x_3\ge0,\ x_2+x_3\ge0\}$.
+The total level-$k$ coefficient is
+$4\sum_{|\nu|=k}(\int_C\mathrm{He}_\nu\,d\gamma_3)^2/\nu!$.
+Integrating by parts in a coordinate with $\nu_j>0$ reduces each
+moment to integrals on two faces. On $x_1+x_2=0$ use the polar
+coordinates $(r\sin t/\sqrt2,-r\sin t/\sqrt2,r\cos t)$ with
+$|t|\le\arctan\sqrt2$. The integrals factor into Gaussian radial
+moments and integrals of sine and cosine powers, both evaluated by
+integration by parts. The first six certified lower coefficients are
+\[
+ 0.35320,\quad 0.10132,\quad 0.03848,\quad
+ 0.03377,\quad 0.01739,\quad 0.01801 .
+\]
+At $1/2$ these give the strict lower bound in the theorem.
+The exact recurrences and outward rounding appear in
+\texttt{Product-Partitions.md} and \texttt{check\_product.py}.
+
+For $0<r\le1/2$, nonnegativity of the coefficients gives
+\[
+ S_r(A)\le\tfrac14+B(r-2r^2)+4r^2(U-\tfrac14).
+\]
+The tetrahedral minorant $1/4+0.35320r+0.10132r^2$ exceeds this bound:
+after division of the difference by $r$ the comparison is affine, and
+strict at both endpoints. On $[1/2,0.96]$ take the rational nodes
+\[
+ 0.50,\ 0.55,\ 0.60,\ 0.65,\ 0.70,\ 0.75,\ 0.80,\ 0.85,\ 0.875,\ 
+ 0.90,\ 0.925,\ 0.95,\ 0.96 .
+\]
+Above $1/2$, the certificate \texttt{check\_unrestricted\_grid.py}
+uses truncation orders 55, 100, and 180.
+Let $U_r$ be the resulting grid upper bound, and $P$ the polynomial
+of the first 24 certified tetrahedral lower coefficients, including
+the constant $1/4$. For each consecutive pair $a,b$, the program checks
+\[
+ \min\{P(a)-U_a,P(b)-U_b\}>P''(b)(b-a)^2/8.
+\]
+Each $S_r(A)$ is convex in $r$. It lies below the chord joining the
+two upper bounds, whereas $P$ drops below its chord by at most the
+right-hand side. This covers all parameters between the nodes.
+
+\emph{Propagation to perfect correlation.}
+Write $D_A(t)=1-S_{\cos t}(A)$ and set
+$X_s=G\cos s+G'\sin s$ for independent standard Gaussians $G,G'$.
+Any label change between $X_0$ and $X_{kt}$ requires a change on at
+least one of the $k$ equal steps, so $D_A(kt)\le kD_A(t)$ if
+$kt\le\pi/2$. For the tetrahedron, each of the six tie planes is
+crossed with probability $t/\pi$; conditional on this crossing, the
+independent tangential Gaussian falls within the facet with probability
+$\arccos(-1/3)/(2\pi)$. Thus
+$D_T(t)\le 3\arccos(-1/3)t/\pi^2<0.581t$.
+
+Divide $[9/50,9/25]$ into 24 intervals $[a,b]$ of length $3/400$.
+At the left endpoints, evaluate joint quartile masses from bivariate
+normal distribution functions. For finite cuts $h,l$, the derivative
+of the lower-tail probability at correlation $\cos t$ is
+\[
+ -\frac{1}{2\pi}
+ \exp\!\left(-\frac{h^2-2hl\cos t+l^2}{2\sin^2 t}\right).
+\]
+Indeed, the correlation derivative of the density is its mixed spatial
+derivative. After integration over the two lower half-lines and the
+substitution $r=\cos t$, the formula follows. The three nonconstant
+integrands for quartile cuts are $\exp[-q^2/(2u^2)]$ with
+$q=\Phi^{-1}(3/4)$ and $u=\sin t,\sin(t/2)$, or $\cos(t/2)$.
+The interval routine bounds their second derivatives in absolute value
+by 200 and uses composite trapezoids of maximum width $1/4096$.
+The profile bound then verifies $1-H_4(\cos a)>0.581b$ on every
+interval. The smallest certified margin exceeds $0.001996$.
+Since $D_A$ is nondecreasing, $D_A(t)>0.581t$ throughout the covered
+interval. For $0<t<9/50$ double $t$ until $kt$ first belongs to
+$[9/50,9/25]$ and apply the step inequality. As $\cos(9/25)<0.96$,
+the two parameter ranges overlap. The endpoint comparisons can be
+reproduced with \texttt{check\_quartile\_angles.py} and its integration
+module \texttt{quartile\_angle\_weights.py}.
+\end{proof}
+
+\subsection{Why the one-color bound loses sharpness under refinement}
+
+The profile relaxation above permits overlaps. Even retaining exact
+total occupancy on every signed-permutation orbit fails to give the
+sharp tetrahedral comparison on sufficiently fine grids. To see this,
+take the cell $C$ above and let $R$ be reflection in the hyperplane
+orthogonal to $n=(1,1,-2)/\sqrt6$. Rotate the grid so that $R$ flips one
+coordinate. Write $H=\{x:n\cdot x>0\}$ and
+$s(x)=1_C(x)-1_C(Rx)$. The Gaussian first moment of $C$ is parallel to
+$(1,1,1)$ by permutation symmetry, whence
+$\int_H(n\cdot x)s(x)\,d\gamma_3(x)=0$. But $R$ sends the inward
+face normal $(1,1,0)$ to $(1,1,4)/3$, so $C$ is not invariant under $R$.
+Consequently $s$ takes both signs on positive-measure sets in $H$.
+
+Sort just this color toward $H$, leaving the other three cells
+unchanged. With $K$ the joint Gaussian kernel relative to the product
+marginals, the gain in its self-energy is
+\[
+ \frac12\int_{H\times H}\!
+ [K(x,y)-K(x,Ry)]\,[|s(x)s(y)|-s(x)s(y)]\,
+ d\gamma_3(x)\,d\gamma_3(y)>0.
+\]
+The first factor is strictly positive for $x,y\in H$.
+All four individual masses and the total occupancy on each orbit
+are preserved, so the relaxed objective exceeds $S_\rho(T)$.
+To pass to dyadic grids, approximate the original partition by box
+majorities. Their mismatch tends to zero by conditional expectation
+convergence, and balancing the counts costs only $o(N)$ boxes.
+Sorting two indicator values is an $L^1$ contraction, and the change
+in self-energy is bounded by twice the $L^1$ change.
+The strict excess therefore persists on sufficiently fine grids.
+
+There is an exact expression for the information lost by dropping
+disjointness. For measurable sets $F_i$ each of mass $1/4$ let
+$N_F=\sum_i1_{F_i}$. Then
+\[
+ M(\rho)=\sup_{\gamma_3(F_i)=1/4}
+ \left(\sum_{i=1}^4\langle 1_{F_i},T_\rho1_{F_i}\rangle
+              -\int |N_F-1|\,d\gamma_3\right).
+\]
+Indeed, let $h=\gamma_3\{N_F=0\}$. Since $\int N_F\,d\gamma_3=1$,
+the total excess multiplicity is $h$ and the penalty is $2h$.
+Delete all but one label at points of overlap. The total energy loss
+is at most $2h$ by self-adjointness and
+$0\le T_\rho(1_F+1_B)\le2$ for a reduced set $B\subset F$.
+Fill the holes with the missing mass of each color. This can only
+increase the energy and gives a balanced partition. Conversely every
+balanced partition has zero penalty. This identity also holds on the
+finite grids, where deletions and replacements can be made box by box.

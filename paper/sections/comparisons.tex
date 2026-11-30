@@ -1,0 +1,220 @@
+\section{Spherical sections and radial labels}\label{sec:spherical}
+
+The convex cone comparison extends to partitions with curved boundaries.
+The extension allows the geometry to vary from sphere to sphere and
+retains a balance condition on each sphere.
+
+\begin{theorem}[Convex sections on spheres]\label{thm:shells}
+Let $(X,Z)$ and $(Y,W)$ be a standard Gaussian noise pair in
+$\mathbb R^d\times\mathbb R^q$, with $d\ge3$, $q\ge0$, and
+$0<\rho<1$. Given $(|X|,Z)=(r,z)$, partition the direction $X/|X|$
+into four intersections of convex cones with the unit sphere.
+Assume joint measurability and that, for almost every $(r,z)$,
+each directional region has normalized surface measure $1/4$.
+Then $S_\rho(A)\le S_\rho(T)$. Equality holds exactly when almost
+every section agrees almost everywhere with a single labeled regular
+tetrahedral partition. In particular, the sections may have different
+orientations and different three-dimensional score subspaces.
+\end{theorem}
+
+\begin{proof}
+Write $\sigma$ for uniform probability on the unit sphere.
+Conditionally on both radii $r,t$ and both auxiliary observations,
+the joint density of the directions relative to $\sigma\otimes\sigma$ is
+\[
+    k_\lambda(x,y)=\frac{\exp(\lambda x\cdot y)}{Z_d(\lambda)},
+    \qquad \lambda=\frac{\rho rt}{1-\rho^2}.
+\]
+Here $Z_d(\lambda)=\int \exp(\lambda x\cdot y)\,d\sigma(y)$ is independent
+of the unit vector $x$. For four-component functions $F,G$, let
+$E_\lambda(F,G)=\sum_i\langle F_i,K_\lambda G_i\rangle$, where
+$K_\lambda$ has kernel $k_\lambda$.
+We first compare $E_\lambda(F,F)$ at a single $\lambda>0$.
+
+By the geometry in Theorem~\ref{thm:cones}, a balanced convex conical
+partition consists either of four right-angle wedges, or of the four
+winning regions of the even-sign scores $(\pm a,\pm b,\pm c)$ in three
+orthogonal coordinates, with $a,b,c>0$. In the score case consider the
+common face of labels $i=(+++)$ and $j=(+--)$. Its points satisfy
+$h=bx_2=-cx_3$. Put $D=\sqrt{b^2+c^2}$ and use the coordinates
+\[
+  s_y=(by_2+cy_3)/D,\qquad v_y=(cy_2-by_3)/D,\qquad
+  \kappa=(b^2-c^2)/D^2,\qquad \nu=2bc/D^2.
+\]
+Writing $F_i$ for the indicator of the winning region, we obtain
+\[
+ F_i(y)-F_j(y)=\operatorname{sgn}(s_y)
+ \mathbf 1_{\{2ay_1+D|s_y|\ge D|\kappa s_y+\nu v_y|\}}
+ \quad \text{almost everywhere}.
+\]
+Indeed the best score within the first pair is $ay_1+D|s_y|$, and the
+best score within the other pair is $-ay_1+D|\kappa s_y+\nu v_y|$.
+At $x$ on the face, $s_x=0$ and $v_x$ has the sign of $h$.
+In the integral for $K_\lambda(F_i-F_j)(x)$, collect the four sign
+choices of $(s_y,v_y)$ for fixed magnitudes $s,v>0$. Up to a common
+positive factor their sum is
+\[
+ \big(e^{\lambda v_xv}-e^{-\lambda v_xv}\big)
+ \big(\mathbf 1_{\{Q\ge D|\kappa s+\nu v|\}}
+      -\mathbf 1_{\{Q\ge D|\kappa s-\nu v|\}}\big),
+ \qquad Q=2ay_1+Ds.
+\]
+The indicator difference has the weak sign of $-\kappa$. If
+$\kappa\ne0$, the two thresholds differ. Choose $y_1$ so $Q$ lies
+strictly between them and scale the vector to the sphere; an open
+neighborhood still gives strict inequality. It follows that
+\[
+ \operatorname{sgn} K_\lambda(F_i-F_j)(x)=-\operatorname{sgn}(h\kappa).
+\]
+
+Interpolate the three log weights linearly to zero. On this face the
+outward normal speed from $i$ is
+$V=h\big((\log b)'-(\log c)'\big)/D$. Its contribution to the derivative
+of self-energy is $2\int V K_\lambda(F_i-F_j)\,d\omega$, with
+$d\omega$ the face measure divided by the surface area of the sphere.
+To justify the first variation, transport the cells by diagonally
+rescaling the score coordinates by the initial-to-current weight ratios
+and normalizing to unit length. The surface divergence theorem applied
+to both variables gives the stated flux. Lower-dimensional intersections
+carry zero face measure. Every face contributes nonnegatively; a pair
+of unequal weights has a strictly positive contribution on an open part
+of its face until the endpoint. The quadrant limit $(1,1,c)$ as
+$c\downarrow0$ is also strictly worse, since the same speed calculation
+gives strict increase on $0<c<1$ and the energy is continuous at zero.
+In the right-wedge case each individual cell is an orthogonal image of
+a quadrant, so the sum of its four self-energies is exactly the quadrant
+value. Thus $D_\lambda(F):=E_\lambda(T,T)-E_\lambda(F,F)$ is
+nonnegative and vanishes precisely at tetrahedral sections.
+
+It remains to compare sections $F,G$ at different radii. Symmetry gives
+\begin{equation}\label{eq:shell-polarization}
+ E_\lambda(T,T)-E_\lambda(F,G)
+  =\tfrac12 D_\lambda(F)+\tfrac12 D_\lambda(G)
+      +\tfrac12 E_\lambda(F-G,F-G).
+\end{equation}
+The exponential series expresses $\langle f,K_\lambda f\rangle$ as
+\[
+ Z_d(\lambda)^{-1}\sum_{m\ge0}
+ \frac{\lambda^m}{m!}
+ \left\|\int x^{\otimes m}f(x)\,d\sigma(x)\right\|^2 .
+\]
+The series is absolutely convergent. If the expression vanishes, all
+polynomial moments vanish, hence $f=0$ almost everywhere by polynomial
+density. Integrating \eqref{eq:shell-polarization} proves the bound.
+The joint law of the two section parameters is equivalent to the product
+of its marginals by strict positivity of the joint Gaussian density.
+Equality therefore forces the same labeled tetrahedral section almost
+everywhere, by Fubini's theorem.
+\end{proof}
+
+\subsection{Globally balanced transfers between two labels}
+
+Group the four tetrahedral labels into two fixed pairs. The old labels
+$I,J$ of two observations have diagonal joint probabilities $(1+3c)/16$
+and off-diagonal joint probabilities $(1-c)/16$, where
+$c=(4S_\rho(T)-1)/3$. This follows from tetrahedral symmetry.
+
+\begin{proposition}\label{prop:auxiliary-pairs}
+Keep the pair of the old label, but allow a new label within that pair to
+depend measurably on the old label and on an independent Gaussian
+coordinate block. The two copies of the block have correlation $\rho I$.
+If the four resulting labels have masses $1/4$, their stability is at
+most $S_\rho(T)$. Equality permits only a fixed permutation in each pair.
+\end{proposition}
+
+\begin{proof}
+Condition on both old labels belonging to one fixed pair and encode them
+as signs. They are fair with correlation $\eta=2c/(1+c)$, independently
+of the auxiliary observations. Put $\zeta=2\arcsin(\rho)/\pi$. The
+strict quadrant comparison of Theorem~\ref{thm:cones} implies
+$c>(2\zeta+\zeta^2)/3>\zeta/(2-\zeta)$, hence $\eta>\zeta$.
+Represent the old signs as signs of a Gaussian pair with correlation
+$r=\sin(\pi\eta/2)>\rho$. For the resulting balanced binary rule
+$f(u,z)$, expand in normalized Hermite polynomials in $(u,z)$.
+Replacing the auxiliary correlation $\rho$ by $r$ increases each
+coefficient weight $r^k\rho^{|\alpha|}$ to $r^{k+|\alpha|}$. At the
+common correlation $r$, the Gaussian halfspace inequality
+\cite{MN15} bounds the output sign correlation by $2\arcsin(r)/\pi=\eta$.
+The old signs attain this bound. Sum over the two pairs; observations
+in different pairs can never agree. Equality in the Hermite comparison
+forces all coefficients of positive auxiliary degree to vanish, leaving
+a balanced function of the old sign alone.
+\end{proof}
+
+One can instead use the radius of the \emph{same} three-dimensional
+Gaussian input. In one or both pairs, overwrite the old sign by the
+sign of the active radius relative to its median. Either convention
+for the signs is allowed. Independence of the marginal radius and
+direction guarantees global balance. This change strictly decreases
+stability for every $0<\rho<1$. For $0<\rho\le3/5$, the same holds for
+any balanced measurable binary rule of the active radius in each
+overwritten pair. To see the comparison involved, condition on the
+radii $u,v$ and write $c_{uv}$ for the parameter of the resulting
+tetrahedral label law, in the same convention as $c$. The positivity
+of $K_\lambda$ gives $c_{uv}\ge0$, and $\mathbb E c_{uv}=c$. For one
+overwritten pair using radial sign $g$, put
+$B=\mathbb E[g(|X|)g(|Y|)]$. Its contribution to the loss is
+\[
+  \frac{2c-B-\mathbb E[c_{uv}g(u)g(v)]}{8}\ \ge\ \frac{c-B}{8}.
+\]
+For the median ball the supplementary calculation bounds $B$ strictly
+by $(2\zeta+\zeta^2)/3$ for the full interval. It evaluates the
+derivative in $\rho$ by two sphere-boundary integrals. For arbitrary
+balanced radial signs it bounds the second Hermite energy by that of
+the median ball and uses Parseval to control levels four and higher.
+The formulas and their rational checks are recorded in
+\texttt{Median-Ball-Transfers.md} and \texttt{check\_median\_ball.py}.
+
+\subsection{One-dimensional slabs and four radial labels}
+
+Two further families admit comparisons with the quadrant benchmark
+$q(\rho)^2$, where $q(\rho)=1-\arccos(\rho)/\pi$.
+
+\begin{proposition}\label{prop:slab-radial}
+The four Gaussian quartile intervals on a single linear projection
+have stability strictly below $q(\rho)^2$ for every $0<\rho<1$.
+There also exists a finite $d_0$ such that in every $d\ge d_0$,
+every globally balanced four-label rule depending only on $|X|$
+has stability strictly below $q(\rho)^2$ throughout $0<\rho<1$.
+\end{proposition}
+
+For the slab calculation let $a=\Phi^{-1}(3/4)$ and $b=a^2$.
+Differentiating bivariate Gaussian rectangle probabilities at the
+three cut points gives
+\[
+ S_{\rm slab}'(\rho)=
+ \frac{1+2e^{-b/(1+\rho)}-2e^{-b/[2(1-\rho^2)]}}
+      {\pi\sqrt{1-\rho^2}} .
+\]
+The sign of $S_{\rm slab}'-(q^2)'$ changes once, from negative to
+positive. The two stabilities agree at both endpoints, so the slab
+inequality is strict in the interior. The monotonicity estimates on the
+three intervals separated by $0.70$ and $0.91$ are given in
+\texttt{Quartile-Slabs.md}.
+
+For the radial comparison, write $U=(|X|^2-d)/\sqrt{2d}$, with $V$
+defined analogously for $Y$. Along $d\to\infty$ and $\rho\to r\in(0,1)$
+their joint density converges in total variation to the standard normal
+pair of correlation $r^2$. This permits the sets defining the labels to
+vary with $d$ and $\rho$. The Gaussian halfspace inequality bounds the
+limiting upper value by $4J_{r^2}(1/4,1/4)<q(r)^2$, where $J_t(p,p)$
+is the joint mass of two equal lower Gaussian half-lines of measure $p$
+at correlation $t$. Near zero, the radial indicators have only even
+Hermite degrees and give $S_\rho(A)\le1/4+3\rho^2/4$.
+
+Near one, rescale the loss by $\delta=\sqrt{2(1-\rho^2)}$. A uniform
+local limit for $((U+V)/2,(U-V)/\delta)$, compactness of the radial
+indicators under bounded rescaled loss, and one-dimensional Gaussian
+isoperimetry give
+\[
+ \liminf_{d\to\infty,\,\rho\to1}
+       \frac{1-S_\rho(A)}{\delta}
+ \ \ge\ 2\sqrt{2/\pi}\,\varphi(a)
+ \ >\ \sqrt{2}/\pi
+ \ =\ \lim_{\rho\to1}\frac{1-q(\rho)^2}{\delta}.
+\]
+The three parameter limits exclude any sequence of counterexamples with
+$d\to\infty$. The proof supplies no numerical threshold $d_0$.
+The full compactness argument appears in \texttt{Radial-Labels.md};
+the scalar inequalities for both parts of Proposition~\ref{prop:slab-radial}
+are certified by \texttt{check\_scalar\_bounds.py}.

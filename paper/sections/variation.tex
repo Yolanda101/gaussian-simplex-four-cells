@@ -1,0 +1,195 @@
+\section{Dilation criteria for a global maximizer}\label{sec:variation}
+
+Write $Q_i=T_\rho 1_{A_i}$ for the conditional probability of label $i$ under
+the noise operator. If $A$ maximizes stability among all balanced partitions,
+then
+\begin{equation}
+ \mathop{\rm ess\,inf}_{A_i}(Q_i-Q_j)
+ \ \ge\ \mathop{\rm ess\,sup}_{A_j}(Q_i-Q_j)
+ \qquad(i\ne j).                                      \label{eq:exchange}
+\end{equation}
+Indeed, a strict reversal permits exchanging two equal positive masses so as
+to increase the linear part of the objective. The quadratic remainder for
+the change $d_i$ in the $i$th indicator is
+$\sum_i\|T_{\sqrt\rho}d_i\|_2^2\ge0$. We use this necessary condition
+both on entire rays and near a single point.
+
+\begin{proposition}\label{prop:conical-global}
+For fixed $d\ge3$ and $0<\rho<1$, every globally maximizing partition that
+is invariant, up to null sets, under positive dilations about the origin
+is tetrahedral up to an orthogonal map and relabeling.
+\end{proposition}
+
+\begin{proof}
+Set $m_i=\int_{A_i}x\,d\gamma_d(x)$, and let $E$ be the span of the
+$m_i$. The translation variation in the proof of
+\cite[Theorem 1.9, Eq.~(38)]{HT21} shows that a translation preserving
+all four masses to first order is tangent to every interface almost
+everywhere. Its $i$th mass derivative is $-v\cdot m_i$, so the indicators
+have zero distributional derivative along $E^\perp$. They are cylinders
+over $E$, up to null sets. The projected cells are again cones: for each
+fixed dilation the indicators on $E$ are invariant almost everywhere by
+Fubini, and taking their points of Lebesgue density one makes this
+invariance simultaneous for all dilation factors. The remaining null set
+can be assigned to one cell. Since $\sum_i m_i=0$, we have $\dim E\le3$.
+Four positive-mass cones require $\dim E\ge2$.
+
+Conicality gives $Q_i(0)=1/4$, and every cell has positive measure in each
+neighborhood of zero. Continuity forces both sides of
+\eqref{eq:exchange} to vanish. Along almost every ray in $A_i$, we thus
+have $Q_i(tu)\ge Q_j(tu)$ for all $t>0$, first almost everywhere and
+then everywhere by continuity. Under the Gaussian integral,
+\[
+ \nabla Q_i(0)=\frac{\rho}{\sqrt{1-\rho^2}}m_i .
+\]
+Taking the right derivative of the difference at zero shows that $i$
+maximizes $m_j\cdot u$. The four centroids are distinct in dimension three,
+since their affine hull contains zero and spans $E$. If a pair coincided in
+dimension two, the distinct sites would be the vertices of a nondegenerate
+triangle. The two cells sharing a site have combined measure $1/2$, yet
+their winning directions lie in its outer normal cone of angle strictly
+less than $\pi$. This is impossible. Distinct linear scores tie only on
+null hyperplanes, so the original cells coincide almost everywhere with
+convex winning cones. Theorem~\ref{thm:cones} gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:tangents}
+At every $z\in\mathbb R^d$, a global maximizer with label function $a$
+has a unique conical tangent labeling $b_z$ up to null sets:
+$a(z+t\,\cdot)\to b_z$ in local Lebesgue measure and in Gaussian measure as
+$t\downarrow0$. A tangent may have empty cells. If
+$\Pr(a(t_nX)\ne a(X))\to0$ for some $t_n\downarrow0$ at the origin,
+the original partition is tetrahedral.
+\end{proposition}
+
+\begin{proof}
+Retain the labels of positive measure in every neighborhood of $z$. The
+remaining labels have zero measure on some common neighborhood. For a
+retained pair $(i,j)$, both sides of \eqref{eq:exchange} equal
+$(Q_i-Q_j)(z)$. Locally, the winning label therefore maximizes the
+centered scores $Q_i(x)-Q_i(z)$. Each difference is real analytic, by
+Gaussian convolution, and is nonconstant because the OU operator has
+eigenvalues $\rho^k>0$ on all Hermite levels. Let $P_{ij}(u)$ be the
+first nonconstant homogeneous Taylor term of the difference at $z$.
+Off the finite union of the zero sets of these nonzero polynomials,
+every pair has a fixed strict ordering at $z+tu$ for all sufficiently
+small $t>0$. The resulting winner depends only on the direction $u$.
+This also handles a singleton set of retained labels, whose winner is
+constant. For the score-maximizing representative the convergence holds
+pointwise off the exceptional set. For any other representative one obtains
+the same measure limits by dominated convergence, since each fixed dilation
+preserves null sets. The assumed recurrence at zero gives $a=b_0$ almost
+everywhere by uniqueness of the limit. Proposition~\ref{prop:conical-global}
+then applies.
+\end{proof}
+
+The tangent need not inherit balance or optimality. If it inherits both at
+the origin for even one maximizing partition, Proposition~\ref{prop:conical-global}
+gives the conjectured upper bound at that correlation. The supplement
+\texttt{Scale-Recurrence.md} gives a local rate from the degrees of the
+first nonzero Taylor terms.
+
+\subsection{A scalar test for dilation invariance}
+
+Heilman's dilation variation contains a term involving the correlation
+derivative of the OU scores \cite[Lemmas 4.6 and 5.5]{HeilmanHyper}.
+Testing a dilation whose amplitude is supplied by an independent Gaussian
+coordinate gives the following necessary inequality without any assumption
+on centroid rank.
+
+\begin{theorem}\label{thm:dilation}
+For a global maximizer $A$ in dimension $d\ge3$, let
+\[
+ M_\rho(A)=\left.\tfrac12\partial_\rho\partial_s
+ S_\rho(e^s A)\right|_{s=0},
+\]
+where the base partition is fixed during both differentiations. On the
+reduced interface $\Sigma_{ij}$ orient $N_{ij}$ from $A_i$ into $A_j$,
+and let $d\sigma_\gamma$ denote Gaussian-weighted surface measure. Then
+\begin{equation}
+ -\rho M_\rho(A)\ \ge\ \frac{J}{1+\rho},\qquad
+ J=\sum_{i<j}\int_{\Sigma_{ij}}|\nabla(Q_i-Q_j)|\,
+                 (x\cdot N_{ij})^2\,d\sigma_\gamma.        \label{eq:scalar-test}
+\end{equation}
+Consequently $M_\rho(A)=0$ if and only if $A$ is tetrahedral up to
+orthogonal maps, relabeling, and null sets.
+\end{theorem}
+
+\begin{proof}
+For a smooth flow with initial velocity $W$ define the flux
+\[
+ D_W(g)=\sum_i\int_{A_i}
+ \bigl(W\cdot\nabla g_i+(\operatorname{div}W-x\cdot W)g_i\bigr)
+ \,d\gamma_d .
+\]
+In subscripts, $x$ denotes the radial field $x\mapsto x$.
+The first variation of $S_\rho/2$ is $D_W(Q)$ by exchangeability of the
+noise pair. Hence $M_\rho(A)=D_x(\partial_\rho Q)$.
+The regularity and normal relation for maximizers give
+$\nabla(Q_i-Q_j)=-|\nabla(Q_i-Q_j)|N_{ij}$, with strictly positive
+gradient norm at surface-almost every point of each reduced interface
+\cite[Lemmas 2.4 and 4.6]{HeilmanHyper}.
+Gauss--Green applied to a compact cutoff of $x$ yields
+$D_x((-x\cdot\nabla Q_i)_i)=J$. To remove the cutoff, take increasing
+radial cutoffs supported on $B(0,2R)$ and equal to one on $B(0,R)$.
+The surface integrands converge monotonically and the volume integrands
+are dominated by polynomial multiples of Gaussian density. In particular
+$J$ is finite.
+
+Extend $A$ cylindrically by an independent standard normal coordinate $z$.
+It remains maximizing because the four-cell optimum is dimension independent
+above dimension two \cite[Theorem 1.9]{HT21}. Choose a bounded smooth
+odd $k$ with bounded derivative and consider
+$F_s(x,z)=(e^{sk(z)}x,z)$. By oddness, all first mass derivatives vanish.
+For completeness, compact smooth vector fields generate every vector of
+first mass derivatives of sum zero: a vector of coefficients annihilating
+them would make $\sum_i c_i1_{A_i}$ distributionally constant, so all
+$c_i$ would coincide. Three compact correction fields and the implicit
+function theorem therefore give volume multipliers $\lambda_i$ and a
+stationary Lagrangian $S_\rho/2-\sum_i\lambda_i\gamma(A_i)$ whose second
+derivative in this tangent direction is nonpositive.
+
+Write $G_{s,i}=(T_\rho 1_{F_s(A_i\times\mathbb R)})\circ F_s$ and
+$V=(k(z)x,0)$. The Lagrangian second derivative along this flow equals
+$D_V(G'_0)$ in the enlarged space. Indeed, pulling the first-variation
+flux back to the fixed cells differentiates both the material score and the
+pulled-back Gaussian density. The density term is the stationary first
+variation with velocity $V$ multiplied by the logarithmic derivative of
+that density; hence it vanishes. Cutoffs justify this use of stationarity:
+$k$ is bounded, and near $s=0$ the fixed-domain integrals and their first two
+derivatives admit polynomial-Gaussian bounds.
+
+To compute $G'_0$, put $\alpha=\rho^{-2}-1$. For a uniform active dilation
+one has the exact material score
+\[
+ (T_\rho1_{e^s A_i})(e^sx)
+ =T_{\rho_s}1_{A_i}((\rho/\rho_s)x),
+ \qquad \rho_s^2=1-e^{-2s}(1-\rho^2).
+\]
+Differentiation gives $\alpha(\rho\partial_\rho Q_i-x\cdot\nabla Q_i)$.
+At fixed evaluation point the cell-motion term is therefore
+$\alpha\rho\partial_\rho Q_i-\rho^{-2}x\cdot\nabla Q_i$.
+In the enlarged space, conditional expectation over the second auxiliary
+observation multiplies this term by $T_\rho k(z)$, while the first
+evaluation point moves with velocity $k(z)x$. It follows that
+\[
+ 0\ge D_V(G'_0)
+  =\alpha\rho\langle k,T_\rho k\rangle M_\rho(A)
+    +\bigl(\rho^{-2}\langle k,T_\rho k\rangle-\|k\|_2^2\bigr)J .
+\]
+Taking $k(z)=j\tanh(z/j)\to z$ in $L^2(\gamma_1)$ gives
+$\|k\|_2^2\to1$ and $\langle k,T_\rho k\rangle\to\rho$.
+Rearrangement proves \eqref{eq:scalar-test}.
+If $M_\rho(A)=0$, then $x\cdot N_{ij}=0$ surface-almost everywhere.
+Gauss--Green now gives $x\cdot\nabla1_{A_i}=0$ in distributions.
+In polar coordinates this says the indicators have zero radial derivative
+away from the origin, so they have dilation-invariant representatives.
+Proposition~\ref{prop:conical-global} applies. Conversely dilation leaves
+a tetrahedral partition fixed at every correlation, giving $M_\rho(A)=0$.
+\end{proof}
+
+The scalar test leaves an existence question: does some maximizer attain
+$M_\rho(A)=0$ at each correlation? The supplement
+\texttt{Dilation-Identity.md} gives a sharper projected estimate at full
+centroid rank and a balanced example for which $M_\rho$ changes sign as the
+correlation varies.

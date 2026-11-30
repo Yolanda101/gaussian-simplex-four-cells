@@ -1,0 +1,321 @@
+\section{Convex cells and tetrahedral rigidity}
+\label{sec:geometry}
+
+Write $T_\rho f(x)=\mathbb E[f(\rho x+\sigma Z)]$, where
+$\sigma=(1-\rho^2)^{1/2}$ and $Z$ is standard Gaussian. Throughout this
+section $0<\rho<1$. All classifications of partitions allow orthogonal
+changes of coordinates, relabeling and changes on Gaussian null sets.
+Let $T$ denote the regular tetrahedral partition, extended cylindrically
+when the ambient dimension exceeds three.
+
+\begin{theorem}[Comparison for convex cones]\label{thm:cones}
+Let $d\ge3$. Among partitions of $\mathbb R^d$ into four convex cones
+through the origin of Gaussian measure $1/4$ each, $T$ uniquely maximizes
+$S_\rho$.
+\end{theorem}
+
+\subsection{Homogeneous scores and a signed first variation}
+
+First consider cells defined by maximizing four linear forms
+$v_i\cdot x$, with almost surely unique winners. Subtracting their common
+mean from the $v_i$ and projecting onto the span of their differences
+leaves at most three active coordinates. Positive mass requires that each
+$v_i$ be a vertex of their convex hull. In rank three this hull is a
+tetrahedron. At a vertex with incident Euclidean face angles
+$\alpha,\beta,\gamma$, the spherical triangle of its outward normal
+cone has area $2\pi-(\alpha+\beta+\gamma)$ by spherical excess.
+Each normal cone has probability $1/4$ precisely when this angle sum is
+$\pi$ at every vertex.
+
+The latter condition gives equal lengths to opposite edges
+\cite[Lemma~5]{Katsuura21}. One can see this by unfolding the three lateral
+faces across the edges of the base triangle $ABC$. At each base vertex
+the three incident face angles give a straight angle. The two outer
+segments on this line have equal lengths, as they are copies of the same
+edge. Thus $A,B,C$ are the midpoints of the triangle formed by the three
+images of the apex. The midsegment theorem gives the three equalities of
+opposite edges. Write the centered vertices as
+$u+v+w,u-v-w,-u+v-w,-u-v+w$. Equal opposite lengths give
+$|v+w|=|v-w|$ and its cyclic permutations. The axes $u,v,w$ are
+orthogonal, so the scores have the form
+\[
+  (\varepsilon_1 a,\varepsilon_2 b,\varepsilon_3 c)\cdot x,
+  \qquad \varepsilon_i\in\{-1,1\},\qquad
+  \varepsilon_1\varepsilon_2\varepsilon_3=1,\qquad a,b,c>0 .
+\]
+Every such choice is balanced because even sign changes act transitively
+on the four cells.
+
+Let $C_i,C_j$ have signs $+++$ and $+--$. Their common facet has
+$h=bx_2=-cx_3$ and $ax_1>|h|$ in its relative interior. Given $X=x$,
+put $U=aY_1$, $S=bY_2+cY_3$, $V=bY_2-cY_3$, and
+$\kappa=(b^2-c^2)/(b^2+c^2)$. Here $U$ is independent of $(S,V)$,
+$S$ is centered, and $V$ conditional on $S=\pm s$ has mean
+$2\rho h\pm\kappa s$ and common positive variance
+$4\sigma^2b^2c^2/(b^2+c^2)$. For $s>0$, label $i$ wins on the
+$S=s$ branch exactly when $2U>|V|-s$. On the $S=-s$ branch this
+same inequality specifies that $j$ wins. For a normal variable of
+fixed positive variance, the probability of falling inside
+$[-z,z]$ strictly decreases with the absolute mean for $z>0$,
+as follows by differentiating the normal distribution function.
+Because $U$ has positive density, the probability of the winning
+inequality strictly decreases with the absolute conditional mean of
+$V$. Comparing the two means and integrating against the symmetric
+density of $S$ gives
+\begin{equation}
+  \operatorname{sgn}\bigl[T_\rho(1_{C_i}-1_{C_j})(x)\bigr]
+       =-\operatorname{sgn}(h\kappa).
+  \label{eq:geom-interface}
+\end{equation}
+
+Let $l_1,l_2,l_3$ be the logarithms of the three weights. On this facet
+the outward speed of $C_i$ is
+$w=h(\dot l_2-\dot l_3)/(b^2+c^2)^{1/2}$. The contribution of the
+facet to the derivative of the agreement probability is
+\[
+  2\int_{\partial C_i\cap\partial C_j}
+     w\,T_\rho(1_{C_i}-1_{C_j})(x)\,\varphi_3(x)\,
+           d\mathcal H^2(x),
+\]
+where $\varphi_3$ is the standard Gaussian density. To justify this
+formula, use a diagonal linear change of variables to pull the
+moving cones back to fixed cones in the joint integral for $(X,Y)$.
+Locally in the weights the differentiated density has an integrable
+polynomial--Gaussian bound. The divergence theorem in each variable
+gives the two equal boundary terms. Intersections of facets have
+zero surface measure and Gaussian tails remove boundaries at infinity.
+
+Take $l_k(t)=(1-t)l_k(0)$ for $0\le t\le1$. By
+\eqref{eq:geom-interface} the facet contribution is nonnegative, and it
+is strictly positive when $b\ne c$ for $t<1$: the points with $h\ne0$
+include an open patch of the facet. Even sign flips and coordinate
+permutations give the same calculation on the other five facets.
+Unequal weights therefore improve strictly along this path to equal
+weights. In rank two the four positive normal sectors have angle
+$\pi/2$ by balance. These quadrants arise almost everywhere as the
+limit of $(a,b,c)=(1,1,c)$ as $c\downarrow0$. Increasing $c$ on
+$(0,1)$ gives strictly positive derivative by the same facet signs.
+Dominated convergence, with an intermediate value such as $c=1/2$,
+gives a strict comparison also at $c=0$. Lower rank cannot give four
+distinct positive winner cells.
+
+\subsection{Which four-cone partitions admit scores?}
+
+Use the full-dimensional closed convex representatives $C_i$, whose
+interiors are disjoint and whose union is the space. For each
+$i$, separate $C_i$ from its three rivals by homogeneous closed
+halfspaces. Their intersection is $C_i$: every point satisfying the
+three strict inequalities lies in no rival, and interpolation with an
+interior point handles the boundary. Thus $C_i$ has at most three
+facets. Its lineality $L_i=C_i\cap(-C_i)$ has codimension two or three,
+since a cone of smaller effective dimension and positive measure is
+either the whole space or a halfspace.
+
+If all four codimensions are three, each cone has three independent
+facets. Each facet has a relatively open patch shared with a rival.
+A rival cannot meet two distinct facets in such patches, since the
+intersection lies in a single separating hyperplane. There are three
+rivals, so there is exactly one per facet. By coverage and closure it
+contains the entire facet. The same argument on its side shows that
+the facet is shared face to face. Since the lineality of each facet
+equals that of its cone, all cells have common lineality. In its
+orthogonal complement the four spherical triangles tile $S^2$ face
+to face. They have six edges and four vertices by Euler's formula.
+The four unit vertex directions $p_j$ positively span space. The polar
+tetrahedron $\{v:p_j\cdot v\le1,\ 1\le j\le4\}$ has the four
+given cones as its vertex normal cones, one for each triple of
+directions. Its vertices provide the homogeneous scores treated above.
+
+If some $L_i$ has codimension two, its cone projects to a right-angle
+wedge. At least one of its two facets is contained in one rival $C_j$:
+otherwise each facet would need two rivals occupying relatively open
+patches, and no rival can do so on both. The facet contains $L_i$, so
+$L_i\subseteq L_j$ and equality follows from the codimension bound.
+In this common plane the two adjacent right-angle wedges fill a
+halfspace. The two remaining cells bisect its complementary halfspace
+by a single separating hyperplane. Thus one first tests the sign of
+one coordinate and then tests a second linear sign within either
+branch. The second directions may differ between branches. Both are
+orthogonal to the first direction, since the corresponding intersection
+of two halfspaces has Gaussian probability $1/4$. For
+$p_\rho=1-\arccos(\rho)/\pi$, the probability of first-sign agreement
+is $p_\rho$, by Gaussian rotation invariance. Conditional on a fixed
+agreeing branch, its second coordinate pair is independent of the
+first pair and agrees with probability $p_\rho$. The total is
+$p_\rho^2$, the quadrant value already strictly dominated. This proves
+Theorem~\ref{thm:cones}.
+
+\subsection{Convex cells in the unrestricted variational problem}
+
+\begin{theorem}[Rigidity of a convex global optimizer]\label{thm:convex}
+Suppose $d\ge3$. If a global maximizer over all balanced measurable
+four-partitions has convex cell representatives, then it agrees with
+$T$. Consequently, at a fixed $(d,\rho)$ the conjectured upper bound
+is equivalent to the existence of a global maximizer with convex cells.
+\end{theorem}
+
+The distinction between the two theorems concerns the competitors.
+Theorem~\ref{thm:cones} bounds every member of a specified class.
+The proof of Theorem~\ref{thm:convex} uses unrestricted equal-mass
+variations of a presumed global optimizer. It leaves open whether an
+arbitrary convex competitor can exceed $S_\rho(T)$.
+
+\begin{proof}
+As above, each closed full-dimensional cell $C_i$ is an intersection
+of at most three halfspaces, now affine. Denote its recession cone by
+$R_i=\{u:C_i+tu\subseteq C_i\text{ for every }t\ge0\}$ and set
+$L_i=R_i\cap(-R_i)$. Put $Q_i=T_\rho1_{C_i}$. Exchanging equal
+positive masses between labels $i,j$ gives
+\[
+ \operatorname*{ess\,inf}_{C_i}(Q_i-Q_j)
+ \ \ge\ \operatorname*{ess\,sup}_{C_j}(Q_i-Q_j).
+\]
+A violation would improve the linear term strictly, while the quadratic
+remainder is nonnegative since $T_\rho=T_{\sqrt\rho}^2$ with a
+self-adjoint factor. Approaching any open shared facet patch from
+both interiors forces $Q_i-Q_j$ to be constant there. Gaussian
+convolution of a bounded function is real analytic, by Gaussian
+domination of the complexified kernel on compact sets. The difference
+is therefore constant on the whole supporting hyperplane.
+
+For $u\in R_i$, translation and inclusion give
+$Q_i(x+tu)\ge Q_i(x)>0$ for $t\ge0$. For $u\notin R_i$, one defining
+inequality is violated by a linearly growing amount and
+$Q_i(x+tu)\to0$. If $v\in L_i$, every facet of $C_i$ is parallel to
+$v$ and $Q_i$ is invariant along it. For a neighboring cell $C_j$,
+the just-proved constancy forces $Q_j$ to be constant and positive on
+a complete line of direction $v$ in the shared hyperplane. Hence
+$v,-v\in R_j$. The facet adjacency graph is connected, as a generic
+path between interiors crosses facets away from all codimension-two
+faces. Thus all $L_i$ coincide. In their common orthogonal complement
+the recession cones are pointed and the dimension $k$ is at most three.
+The projected cells retain the same masses and stability.
+
+\emph{Dimension three.}
+Each cell has three independent facet normals and is a translated
+simplicial cone. The three-rival argument above gives whole common
+facets. A facet has a unique vertex, and thus the cells share their
+apex. Consider a facet on $n\cdot x=h$ with $n$ the inward unit normal
+to $C_i$. Moving in a direction interior to its two-dimensional
+recession sector makes all other constraints of both adjacent cells
+strictly slack at infinity. Their two scores converge to complementary
+halfspace probabilities, by dominated convergence. In the reverse
+direction both tend to zero. The constant difference on the facet
+therefore gives $2\Phi((\rho-1)h/\sigma)-1=0$, hence $h=0$.
+This centering agrees with the flat-fan argument of
+\cite[Corollary~5.1]{HMN16}. All defining facets pass through zero,
+so Theorem~\ref{thm:cones} applies.
+
+\emph{Dimension two.}
+On a shared edge line $H$, let $u$ be a unit tangent. A pointed
+recession cone contains at most one of $u,-u$. If one of these
+directions belongs to neither adjacent cone, both scores vanish in
+the corresponding limit and their constant difference is zero. In
+the only other case the two directions belong exclusively to opposite
+neighbors, giving opposite strict signs at the two ends of the line,
+which contradicts constancy. We have proved
+\begin{equation}
+             Q_i=Q_j\qquad\text{on every shared edge line.}
+             \label{eq:geom-edgeline}
+\end{equation}
+
+The recession cones cover the plane: along any ray, some polyhedron
+contains points arbitrarily far out and its homogeneous inequalities
+then hold in that direction. Their angular interiors are disjoint.
+Each positive angle is strictly less than $\pi$, so at least three
+cones have positive angle. If all four do, their circular arcs tile
+the circle. At a common endpoint direction $u$ precisely its two
+neighboring arcs contain $u$. In coordinates $tu+yn$ with $n\perp u$,
+each of these two cells eventually tests only its face constraint
+parallel to $u$, for fixed $y$ and $t\to\infty$. There is one such
+irredundant constraint per cell: a constraint attains equality on the
+boundary ray, and two with opposite normals would preclude positive
+angle. The two other cells eventually disappear. Coverage and disjoint
+interiors force the two halfspaces to be complementary, with a common
+threshold $h$. They share an unbounded edge at $y=h$.
+Equation~\eqref{eq:geom-edgeline} and the same halfspace limit give
+$h=0$. Each cell is contained in its recession sector because the two
+bounding constraints now pass through zero. Coverage of each angular
+interior forces equality. Balance gives the quadrants, which have
+strictly smaller stability than $T$.
+
+If exactly three cones have positive angle, take tangent and normal
+coordinates $(s,z)$ to any shared edge line $H=\{z=h\}$. Write
+$g_i(s)=\int 1_{C_i}(s,z)\varphi_\sigma(z-\rho h)\,dz$ with
+$\varphi_\sigma$ the $N(0,\sigma^2)$ density. Then
+$Q_i(t,h)=(g_i*\varphi_\sigma)(\rho t)$. By
+\eqref{eq:geom-edgeline}, $g_i=g_j$ almost everywhere. Indeed the
+Gaussian Fourier multiplier is everywhere nonzero, so its product
+with the tempered distribution $\widehat g_i-\widehat g_j$ can
+vanish only if the distribution vanishes, as is seen first on compactly
+supported smooth test functions. The closures of the projected cells
+on the tangent axis coincide, since slices have positive length on the
+interior of each projection. A bounded fourth cell cannot share an
+edge with a positive-angle cell, whose projection is unbounded.
+
+The remaining possibility is that the fourth cell $C$ has recession
+cone a ray $\mathbb R_+v$. It is a strip of positive width cut off
+at one end. Indeed its active homogeneous constraints perpendicular to
+$v$ must include both opposite normals or they admit a positive angle
+near $v$. The third constraint cuts the strip transversely. Choose a
+patch of the end edge with neighbor $D$, whose recession angle is
+positive. Let $u$ be tangent to its line and $n$ point into $C$. Then
+$n\cdot v>0$. If $u\cdot v=0$ the tangent projection of $C$ is bounded,
+a contradiction. Orient $u$ to give $u\cdot v>0$. The common tangent
+projection is now bounded below and unbounded above.
+
+For large $s$, the slice of $C$ in the standardized coordinate
+$(z-\rho h)/\sigma$ is $[ps+a,ps+b]$ with $p>0$ and $a<b$,
+because the endpoints lie on the parallel strip sides. Reflect the
+standardized coordinate of the $D$-slice through zero. Its normal
+mass is unchanged and its lower endpoint has a uniform lower bound
+since $D$ lies on the other side of $H$. Finite endpoints of a
+polyhedral slice are eventually affine. The width of the reflected
+slice grows at least linearly or is infinite: the full-angle recession
+cone of $D$ contains two distinct directions with positive tangent
+projection, since the projection of $D$ is bounded below. Rescale
+both directions to tangent projection one and translate an interior
+point along them. Equality of the two normal masses forces the lower
+endpoint of the $D$-slice to tend to $+\infty$, since its width grows
+and the mass of the $C$-slice tends to zero. Write it as $p's+a'$
+with $p'>0$. For both slices the mass is asymptotic to the Gaussian
+upper tail at the lower endpoint: their widths are respectively a
+positive constant and at least linearly growing. Equality of the
+masses, pointwise for all sufficiently large $s$ by continuity, and
+$\log(1-\Phi(x))=-x^2/2-\log x+O(1)$ force $p'=p$ and $a'=a$.
+The lower endpoints now agree exactly. Positivity of the density
+forces the upper endpoints to agree as well, contradicting the
+different widths. This excludes the planar case.
+
+\emph{Dimension one.}
+The cells are consecutive quartile intervals. Write
+$a=\Phi^{-1}(3/4)$ and let $F_1,F_2,F_3$ be the nested sublevel sets
+of one coordinate $x$ at $-a,0,a$. Take another independent standard
+coordinate $z$ in the ambient space. For small $\epsilon>0$ replace
+$F_2$ by
+\[
+ H_\epsilon=\{x\cos\epsilon+z\sin\epsilon\le0\},\qquad
+ F'_2=F_1\cup(H_\epsilon\cap F_3).
+\]
+Here $F'_2$ is the repaired middle set: it is nested and has
+probability $1/2$ by central reflection. Encode a label by
+$e_4+\sum_{i=1}^3(e_i-e_{i+1})1_{F_i}$. Up to terms depending only
+on the masses, its quadratic energy is
+\[
+ 2\sum_{i=1}^3\langle1_{F_i},T_\rho1_{F_i}\rangle
+   -2\sum_{i=1}^2\langle1_{F_i},T_\rho1_{F_{i+1}}\rangle .
+\]
+First use $H_\epsilon$ in the algebraic expression. Rotation
+preserves the self-interactions. Each adjacent cross-interaction is
+a bivariate Gaussian lower-tail probability with its correlation
+reduced from $\rho$ to $\rho\cos\epsilon$. Its derivative in the
+correlation is the strictly positive joint density at its two finite
+thresholds, by integrating the mixed spatial derivative of the
+density. The resulting gain has positive coefficient at order
+$\epsilon^2$. Repairing to $F'_2$ changes points only where
+$|z|\ge a\cot\epsilon$, of mass $o(\epsilon^2)$, and hence has
+negligible cost. The repaired competitor strictly improves agreement.
+Dimension zero cannot support four positive cells. Conversely, whenever
+the conjectured upper bound holds, $T$ is itself a convex global
+maximizer.
+\end{proof}

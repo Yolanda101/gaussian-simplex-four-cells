@@ -1,0 +1,138 @@
+\section{Arbitrary changes in a ball or cylinder}\label{sec:local}
+
+A local comparison allows changes of all four labels, including changes
+of their masses on individual spheres. Throughout this section let
+$\sigma=\sqrt{1-\rho^2}$. The tetrahedral rule $T$ uses three coordinates
+$x$, and $z\in\mathbb R^q$ denotes optional auxiliary coordinates.
+
+\begin{theorem}\label{thm:local}
+Let $p\in\mathbb R^3$, $r=\sigma/12$, and $b=(|p|-r)_+^2/2$. Suppose
+a measurable, globally balanced partition $A$ agrees with $T$ outside
+$B(p,r)\times\mathbb R^q$. Define the conditional disagreement mass
+$m(z)=\gamma_3\{x:A(x,z)\ne T(x)\}$. Then
+\begin{equation}
+ S_\rho(T)-S_\rho(A)\ \ge\ 2\rho\sigma^{-3}e^b
+                    \int m(z)^2\,d\gamma_q(z).             \label{eq:localgap}
+\end{equation}
+If $q=0$ and $p=0$, one may instead take $r=\sigma/3$, with lower bound
+$\rho\sigma^{-3}m^2/8$ for the unconditional disagreement mass $m$.
+\end{theorem}
+
+\begin{proof}
+Write $Q_i=T_\rho1_{T_i}$, $d_i=1_{A_i}-1_{T_i}$ and
+$I=\sum_i\langle d_i,T_\rho d_i\rangle$. Expanding the quadratic objective
+and using self-adjointness gives
+\begin{equation}
+ S_\rho(T)-S_\rho(A)=2\int\bigl(Q_{T(x)}(x)-Q_{A(x,z)}(x)\bigr)
+                 \,d\gamma_{3+q}(x,z)-I .                  \label{eq:loss-expansion}
+\end{equation}
+
+\paragraph{A score gap.}
+Identify the active space with $\{x\in\mathbb R^4:\sum_i x_i=0\}$, with its
+induced Euclidean metric. The tetrahedral label is the largest coordinate.
+Given $x$, the conditional winning probabilities are those of four
+independent unit-variance normal scores with means $\mu_i=\rho x_i/\sigma$:
+subtracting their common sample mean implements the orthogonal projection
+and preserves their order. Suppose $x\in T_i$ and set $t=\mu_i-\mu_j$.
+To lower-bound $Q_i-Q_j$, raise each of the other two means to $\mu_i$.
+Indeed, on score pairs $v>w$ the difference of the direct and exchanged
+densities
+\[
+ \varphi(v-\mu_i)\varphi(w-\mu_j)-
+ \varphi(w-\mu_i)\varphi(v-\mu_j)
+\]
+is nonnegative. Its multiplier, the probability both other scores are
+below $v$, decreases as their means increase. With three equal leading
+means, symmetry gives
+\[
+ Q_i-Q_j\ge D(t)=\tfrac13\left(1-4\int_{\mathbb R}\varphi(u)
+                                          \Phi(u-t)^3\,du\right).
+\]
+Here $D(0)=0$. Completing the square after differentiation gives
+$D'(t)=2e^{-t^2/4}\mathbb E[\Phi(W)^2]/\sqrt\pi$ with
+$W\sim N(-t/2,1/2)$. Jensen bounds the expectation below by
+$\Phi(-t/\sqrt6)^2$. For $0\le t\le1/2$,
+$\Phi(-t/\sqrt6)\ge1/2-t/\sqrt{12\pi}>5/12$ and
+$e^{-t^2/4}\ge15/16$. Thus $D'>1/7$ on this interval. As $D$ increases
+everywhere,
+\[
+                     Q_i-Q_j\ge \tfrac17\min(t,1/2).
+\]
+
+\paragraph{Mass close to a bisector.}
+Fix $z$. For each changed point let $h(x)$ be its distance from the bisector
+of its two labels. Then $t=\sqrt2\rho h(x)/\sigma$. Put
+$C=6/\sqrt{2\pi}<5/2$ and $L=Cr^2e^{-b}$. In the ball the Gaussian
+density is at most $(2\pi)^{-3/2}e^{-b}$. A strip of normal half-width $u$
+about any of the six bisectors cuts volume at most $2u\pi r^2$ from the
+ball. Thus the changed mass with $h\le u$ is at most $Lu$.
+The whole ball has volume $4\pi r^3/3$, giving $m(z)/L\le r/9$.
+When $r\le\sigma/3$, this is below $\sigma/(2\sqrt2\rho)$, the distance
+at which the score-gap lower bound saturates. Integrating $m(z)-Lu$
+from $0$ to $m(z)/L$ gives
+\begin{equation}
+ 2\int\bigl(Q_{T(x)}-Q_{A(x,z)}\bigr)\,d\gamma_3(x)
+ \ \ge\ \frac{\sqrt2\rho e^b}{7\sigma C r^2}\,m(z)^2 .
+                                                               \label{eq:local-linear}
+\end{equation}
+
+\paragraph{The interaction of the changed labels.}
+Put $h_i(z)=\int |d_i(x,z)|\,d\gamma_3(x)$ and
+$L_2=\mathbb E[m(Z)^2]$. Since $h_i\le m$ and $\sum_i h_i=2m$,
+Cauchy--Schwarz for the correlated auxiliary pair gives
+$\sum_i\mathbb E[h_i(Z)h_i(W)]\le2L_2$.
+The active Gaussian pair kernel relative to product Gaussian measure is
+$\sigma^{-3}e^{V(x,y)}$, where, with $k=\rho/(1+\rho)$ and $s=|p|$,
+\[
+ V(x,y)=\tfrac k2(|x|^2+|y|^2)-\tfrac{\rho}{2\sigma^2}|x-y|^2
+              \ \le\ k(s+r)^2
+\]
+on the support. First take $r=\sigma/12$. If $\rho\ge1/4$, completing
+the square in $s$ gives $k(s+r)^2-b\le4\rho r^2/(1-\rho)\le1/18$.
+Thus $I\le2(18/17)\sigma^{-3}e^bL_2\le(144/17)\rho\sigma^{-3}e^bL_2$.
+
+If $\rho\le1/4$, subtract the constant active kernel $\sigma^{-3}e^{ks^2}$.
+Global balance says $M_i(z)=\int d_i(x,z)\,d\gamma_3(x)$ has zero
+auxiliary mean. The constant part contributes at most
+$2\rho\sigma^{-3}e^{ks^2}L_2$, using the operator norm $\rho$ on the
+mean-zero auxiliary subspace; for $q=0$ this part vanishes. For the
+remainder use
+\[
+ |V-ks^2|\le k(2sr+r^2)+2\rho r^2/\sigma^2\le\rho(s/6+1/48).
+\]
+The exponential difference is bounded by $e^{k(s+r)^2}|V-ks^2|$.
+Moreover,
+$(1+s/6+1/48)e^{k(s+r)^2-b}<2$: indeed the exponent is at most
+$-s^2/4+s/8+1/576\le -s^2/8+1/16$, and $s e^{-s^2/8}\le2$.
+Hence $I\le4\rho\sigma^{-3}e^bL_2$.
+
+Divide the linear and quadratic bounds by $\rho\sigma^{-3}e^bL_2$
+when $L_2>0$. The linear coefficient exceeds $288/25$, since it is
+$144\sqrt2/(7C)$. Subtracting either interaction bound leaves more than
+two, proving
+\eqref{eq:localgap}. For the larger centered ball in three dimensions,
+each $d_i$ has zero Gaussian integral. Subtract the constant
+$\sigma^{-3}$. At $r=\sigma/3$ we have $|V|\le\rho(1+\rho)/9\le2\rho/9$
+by the equivalent formula
+$\sigma^2V=\rho x\cdot y-\rho^2(|x|^2+|y|^2)/2$. Thus
+$I\le(4/7)\rho\sigma^{-3}m^2$, using $e^{2/9}\le9/7$.
+The coefficient in \eqref{eq:local-linear} is now
+$9\sqrt2/(7C)>18/25$, giving the asserted $1/8$ bound.
+\end{proof}
+
+A competitor can change several widely separated regions at once.
+For any fixed cylinder in the theorem, let $m_{\rm in},m_{\rm out}$ be
+its disagreement masses inside and outside. If the competitor ties or
+beats $T$, then
+\[
+ 4m_{\rm out}\ \ge\ 2\rho\sigma^{-3}e^b
+                     (m_{\rm in}-m_{\rm out})_+^2 .
+\]
+Indeed, restoring $T$ outside creates total positive mass imbalance at
+most $m_{\rm out}$. Transfer this amount inside the cylinder from surplus
+to deficit labels. The resulting balanced rule differs from the original
+on mass at most $2m_{\rm out}$ and from $T$ on mass at least
+$(m_{\rm in}-m_{\rm out})_+$. Changing one label function on mass
+$\delta$ can change its agreement with a correlated copy by at most
+$2\delta$. Apply \eqref{eq:localgap} and Jensen's inequality to the
+repaired rule.
