@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+ pdftitle={Noise Stability of Four Equal Gaussian Cells: Convex Rigidity and Certified Grid Bounds},
+ pdfauthor={Yolanda101 research repository}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1.3em}
+\title{Noise Stability of Four Equal Gaussian Cells\\[3pt]
+\large Convex rigidity and certified grid bounds}
+\author{\small Research preprint \quad$\cdot$\quad \href{https://github.com/Yolanda101/gaussian-simplex-four-cells}{Yolanda101 research repository}}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The four-cell standard simplex conjecture asks whether the regular tetrahedral partition of Gaussian space maximizes the probability that two positively correlated inputs receive the same label. For every correlation strictly between zero and one, we prove strict optimality among balanced partitions into convex cones. We also prove that any global maximizer with four convex cells must be tetrahedral, without assuming common apices or flat interfaces in advance. For arbitrary balanced relabelings supported in a cylinder of sufficiently small active radius, we give an explicit quadratic lower bound on the stability deficit. On the complete three-dimensional Gaussian quartile grid we certify strict comparison for every positive correlation and every assignment of sixteen boxes to each of four labels. At correlation one half, grid stability is at most $0.451115075413575$, whereas tetrahedral stability exceeds $0.45967546875$. A separate-color reflection argument used in the finite certificate admits overlapping colors on finer meshes; we exhibit the resulting obstruction and an exact overlap penalty. The inequality for arbitrary measurable four-partitions remains open.
+\end{abstract}
+
+\tableofcontents
+
+\section{The four-cell problem}
+
+Let $X,Z$ be independent standard Gaussian vectors in $\mathbb R^d$, $d\ge3$.
+Fix $0<\rho<1$ and put $Y=\rho X+\sqrt{1-\rho^2}Z$. For a measurable partition
+$A=(A_1,A_2,A_3,A_4)$ with $\gamma_d(A_i)=1/4$, let $\ell_A$ denote its label and write
+\[
+ S_\rho(A)=\Pr\{\ell_A(X)=\ell_A(Y)\}
+   =\sum_{i=1}^4\langle 1_{A_i},T_\rho1_{A_i}\rangle_{L^2(\gamma_d)} .
+\]
+Here $T_\rho f(x)=\mathbb E[f(\rho x+\sqrt{1-\rho^2}Z)]$.
+Place four unit vectors $v_i$ in a three-dimensional subspace with
+$\langle v_i,v_j\rangle=-1/3$ for $i\ne j$. The tetrahedral partition $T$
+assigns $x$ to the largest $\langle x,v_i\rangle$. Ties have Gaussian measure zero.
+The conjecture of Isaksson and Mossel asks whether $S_\rho(A)\le S_\rho(T)$
+for every such $A$ and every positive $\rho$ \cite{IM12}.
+
+Heilman and Tarter prove existence of maximizers and show that each can be
+represented using at most three active Gaussian coordinates in this problem
+\cite{HT21}. The shapes of its cells in those coordinates are still to be
+determined. The Gaussian multi-bubble theorem identifies the unique
+least-perimeter partition at the four prescribed volumes \cite{MultiBubble};
+perimeter controls the leading small-noise loss of a fixed partition.
+For unequal prescribed volumes a translated flat simplicial candidate may
+fail even to be stationary \cite{HMN16}. For three or four cells, Heilman's
+hyperstability hypothesis gives a rigidity theorem by imposing stationarity
+also on a correlation derivative \cite{HeilmanHyper}. These distinctions are
+important at a fixed interior correlation with equal volumes.
+
+\paragraph{Convexity as an existence question.}
+Theorem~\ref{thm:cones} compares the objective throughout a class of competitors.
+Theorem~\ref{thm:convex} makes a different assertion about a maximizer taken
+over \emph{all} balanced measurable partitions. If its cells are convex, its
+partition is tetrahedral. Thus an affirmative resolution at a given $\rho$
+is equivalent to the existence of at least one convex global maximizer.
+The proof uses variations that can leave the convex class. It does not
+compare the value of every translated convex competitor directly with $S_\rho(T)$.
+
+\paragraph{Localized changes and finite searches.}
+Theorem~\ref{thm:local} allows arbitrary measurable transfers of mass within
+an active ball, including transfers that destroy convexity and shellwise
+balance. Section~\ref{sec:grids} treats changes distributed across space under
+the different hypothesis that a label is constant on each quantile box.
+Its finite certificates bound the full grid maximum, allowing disconnected
+colors and imposing no sign symmetry. The last part of that section gives a
+construction explaining why the particular discrete upper bound cannot be
+continued to arbitrary precision by mesh refinement alone.
+
+\input{sections/geometry}
+\input{sections/variation}
+\input{sections/localized}
+\input{sections/comparisons}
+\input{sections/grid}
+
+\section{The remaining question}
+
+At fixed correlation, assume for contradiction that a balanced partition
+beats $T$. Existence and dimension reduction produce a global maximizer in
+at most three active dimensions. The convex rigidity theorem implies that at
+least one of its cells fails to have a convex representative. The dilation
+criterion in Theorem~\ref{thm:dilation} also imposes a strictly negative mixed
+derivative on such a maximizer. Neither condition by itself excludes it.
+The complete quartile-grid comparison shows that a counterexample in this
+mesh would require variation inside at least one box. Dyadic refinement
+retains the ability to detect a strict counterexample; a sharp upper
+bound on the limit still needs an estimate coupling the four colors.
+
+\paragraph{Proof materials and reproducibility.}
+The \href{https://github.com/Yolanda101/gaussian-simplex-four-cells}{companion repository}
+contains the bilingual proof notes, the full rational verification programs,
+and a mapping from each program to the bounds it checks in
+\href{https://github.com/Yolanda101/gaussian-simplex-four-cells/blob/main/VERIFICATION.md}{the verification record}.
+The seven programs use the Python standard library. Their assertions establish
+the finite bounds and interpolation inequalities; the continuous variational
+arguments are mathematical proofs given in the text and supplements.
+The research notes and this preprint were developed with AI assistance.
+
+\begin{thebibliography}{99}
+\bibitem{IM12} M. Isaksson and E. Mossel, \emph{Maximally stable Gaussian partitions with discrete applications}, Israel Journal of Mathematics (2012).
+\href{https://doi.org/10.1007/s11856-011-0181-7}{doi:10.1007/s11856-011-0181-7}.
+\bibitem{HT21} S. Heilman and A. Tarter, \emph{Three candidate plurality is stablest for small correlations}, Forum of Mathematics, Sigma 9 (2021), e65.
+\href{https://doi.org/10.1017/fms.2021.56}{doi:10.1017/fms.2021.56}.
+\bibitem{MultiBubble} E. Milman and J. Neeman, \emph{The Gaussian double-bubble and multi-bubble conjectures}, Annals of Mathematics 195 (2022), 89--206.
+\href{https://doi.org/10.4007/annals.2022.195.1.2}{doi:10.4007/annals.2022.195.1.2}.
+\bibitem{HMN16} S. Heilman, E. Mossel and J. Neeman, \emph{Standard simplices and pluralities are not the most noise stable}.
+\href{https://arxiv.org/abs/1403.0885}{arXiv:1403.0885}.
+\bibitem{HeilmanHyper} S. Heilman, \emph{Hyperstable sets with voting and algorithmic hardness applications}.
+\href{https://arxiv.org/abs/2209.11216}{arXiv:2209.11216}.
+\bibitem{Katsuura21} H. Katsuura, \emph{Angles of isosceles tetrahedra}, Journal for Geometry and Graphics 25 (2021), 243--251.
+\href{https://www.heldermann-verlag.de/jgg/jgg25/j25h2kat2.pdf}{Journal PDF}.
+\bibitem{MN15} E. Mossel and J. Neeman, \emph{Robust optimality of Gaussian noise stability}, Journal of the European Mathematical Society 17 (2015), 433--482.
+\href{https://doi.org/10.4171/JEMS/507}{doi:10.4171/JEMS/507}.
+\end{thebibliography}
+\end{document}
